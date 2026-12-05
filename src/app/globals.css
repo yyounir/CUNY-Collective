@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* Explicit source roots so class detection covers every component folder. */
+@source "../";
+
+/**
+ * AX1S design tokens.
+ *
+ * Carried forward from the original "Before You Visit" homepage so the two
+ * halves of the product read as one thing: paper-and-ink civic palette, a
+ * single deep green for action, gold reserved for cost warnings.
+ */
+@theme {
+  --color-paper: #f5f3eb;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #fafbf7;
+
+  --color-ink: #18382f;
+  --color-muted: #536862;
+  --color-line: #d8dfd5;
+
+  --color-green: #155842;
+  --color-green-deep: #0f3f30;
+  --color-green-bright: #368e6c;
+  --color-green-soft: #e2f1e7;
+  --color-green-ink: #205840;
+
+  --color-gold: #986010;
+  --color-gold-soft: #faeac8;
+  --color-gold-ink: #774809;
+
+  --color-navy: #233f59;
+  --color-navy-soft: #e3ebf3;
+
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-card: 14px;
+}
+
+:root {
+  /* One carefully contrast-checked palette rather than a half-finished dark
+     mode. Declaring this stops browsers auto-inverting form controls. */
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* A single, unmistakable focus ring everywhere. Civic tools get used with
+     keyboards and screen readers far more than product teams expect. */
+  :focus-visible {
+    outline: 3px solid var(--color-green-bright);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  /* Visible only to screen readers. */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .scrollbar-slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* MapLibre overrides                                                   */
+/* ------------------------------------------------------------------ */
+
+.maplibregl-ctrl-group {
+  border: 1px solid var(--color-line) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 10px rgb(24 56 47 / 0.12) !important;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+  background: rgb(255 255 255 / 0.86) !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--color-green-ink);
+}
+
+/* Markers are buttons; let the shared focus ring through. */
+.maplibregl-marker:focus-visible {
+  outline: 3px solid var(--color-green-bright);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
